@@ -14,17 +14,20 @@
  * limitations under the License.
  *
  */
-
 package com.nitorcreations.predicates;
 
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import static com.nitorcreations.predicates.NPredicates.equalTo;
 import static com.nitorcreations.predicates.NPredicates.not;
 
 public final class NOptionalPredicates {
-    private NOptionalPredicates() { /** prevent instantiation */}
+
+    private NOptionalPredicates() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Predicate that checks if optional is empty
@@ -32,7 +35,7 @@ public final class NOptionalPredicates {
      * @return the predicate
      */
     public static <T> Predicate<Optional<? extends T>> empty() {
-        return not(present());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,9 +44,8 @@ public final class NOptionalPredicates {
      * @return the predicate
      */
     public static <T> Predicate<Optional<? extends T>> present() {
-        return x -> x.isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Predicate that checks if value in optional matches target.
@@ -53,7 +55,7 @@ public final class NOptionalPredicates {
      * @return the predicate
      */
     public static <T> Predicate<Optional<? extends T>> havingValue(Predicate<T> predicate) {
-        return NOptionalPredicates.<T>present().and(o -> predicate.test(o.get()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +65,7 @@ public final class NOptionalPredicates {
      * @return the predicate
      */
     public static <T> Predicate<Optional<? extends T>> havingValue(T value) {
-        return havingValue(equalTo(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +75,7 @@ public final class NOptionalPredicates {
      * @return the predicate
      */
     public static <T> Predicate<Optional<? extends T>> notHavingValue(Predicate<T> predicate) {
-        return havingValue(not(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,6 +85,6 @@ public final class NOptionalPredicates {
      * @return the predicate
      */
     public static <T> Predicate<Optional<? extends T>> notHavingValue(T value) {
-        return notHavingValue(equalTo(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

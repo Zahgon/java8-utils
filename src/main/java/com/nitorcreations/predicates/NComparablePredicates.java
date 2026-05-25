@@ -4,7 +4,11 @@ import java.util.function.Predicate;
 
 public final class NComparablePredicates {
 
-    private NComparablePredicates() { /** prevent instantiation */}
+    private NComparablePredicates() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Matches when target is less than {@code other}
@@ -13,7 +17,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> lt(T other) {
-        return lessThan(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -23,7 +27,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> lte(T other) {
-        return lessThanOrEqualTo(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,7 +37,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> lessThan(T other) {
-        return a -> a.compareTo(other) < 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +47,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> lessThanOrEqualTo(T other) {
-        return a -> a.compareTo(other) <= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +57,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> gt(T other) {
-        return greaterThan(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +67,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> gte(T other) {
-        return greaterThanOrEqualTo(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +77,7 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> greaterThan(T other) {
-        return a -> a.compareTo(other) > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,6 +87,6 @@ public final class NComparablePredicates {
      * @return predicate
      */
     public static <T> Predicate<Comparable<T>> greaterThanOrEqualTo(T other) {
-        return a -> a.compareTo(other) >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

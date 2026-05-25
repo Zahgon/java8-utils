@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package com.nitorcreations.predicates;
 
 import java.util.Objects;
@@ -23,7 +22,12 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public final class NPredicates {
-    private NPredicates() { /** prevent instantiation */}
+
+    private NPredicates() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Predicate that checks if {@code value == x}
@@ -32,7 +36,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> is(T value) {
-        return x -> x == value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +46,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> equalTo(T value) {
-        return x -> Objects.equals(value, x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +56,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> not(Predicate<T> predicate) {
-        return x -> !predicate.test(x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +66,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> not(T value) {
-        return not(is(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +76,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> notEqualTo(T value) {
-        return not(equalTo(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +85,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> isNull() {
-        return x -> x == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +94,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> notNull() {
-        return not(isNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,9 +106,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T, S> Predicate<T> having(Function<T, S> fn, Predicate<S> test) {
-        Objects.requireNonNull(fn, "fn must be supplied");
-        Objects.requireNonNull(test, "test must be supplied");
-        return x -> test.test(fn.apply(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,8 +118,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T, S> Predicate<T> havingEqual(Function<T, S> fn, S value) {
-        Objects.requireNonNull(fn, "fn must be supplied");
-        return x -> equalTo(value).test(fn.apply(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +130,7 @@ public final class NPredicates {
      * @see #equalTo(Object)
      */
     public static <T> Predicate<T> having(Function<T, Boolean> fn) {
-        return having(fn, equalTo(true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,9 +142,8 @@ public final class NPredicates {
      * @see #equalTo(Object)
      */
     public static <T> Predicate<T> notHaving(Function<T, Boolean> fn) {
-        return having(fn, equalTo(false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Matches all of target predicates. Similar to {@code p1.and(p2).and(p3)...}
@@ -153,8 +153,7 @@ public final class NPredicates {
      */
     @SafeVarargs
     public static <T> Predicate<T> allOf(Predicate<T>... preds) {
-        arrayNotEmpty(preds);
-        return Stream.of(preds).reduce(always(), (p1, p2) -> p1.and(p2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,8 +164,7 @@ public final class NPredicates {
      */
     @SafeVarargs
     public static <T> Predicate<T> anyOf(Predicate<T>... preds) {
-        arrayNotEmpty(preds);
-        return Stream.of(preds).reduce(never(), (p1, p2) -> p1.or(p2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> void arrayNotEmpty(T[] arr) {
@@ -181,7 +179,7 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> always() {
-        return ignore -> true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,6 +188,6 @@ public final class NPredicates {
      * @return predicate
      */
     public static <T> Predicate<T> never() {
-        return ignore -> false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

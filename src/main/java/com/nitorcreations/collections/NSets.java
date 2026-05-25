@@ -1,17 +1,19 @@
 package com.nitorcreations.collections;
 
 import com.nitorcreations.streams.NStreams;
-
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
-
 import static java.util.Arrays.asList;
 import static java.util.stream.Collectors.toSet;
 
 public final class NSets {
 
-    private NSets() { /** prevent instantiation */}
+    private NSets() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Create a new {@link HashSet} with the given values
@@ -22,7 +24,7 @@ public final class NSets {
      */
     @SafeVarargs
     public static <V> Set<V> asSet(V... values) {
-        return new HashSet<>(asList(values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -33,7 +35,7 @@ public final class NSets {
      * @return the set containing the values
      */
     public static <V> Set<V> asSet(Iterable<V> values) {
-        return NStreams.asStream(values).collect(toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +46,6 @@ public final class NSets {
      * @return the set containing the values
      */
     public static <V> Set<V> asSet(Iterator<V> iterator) {
-        return asSet(() -> iterator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

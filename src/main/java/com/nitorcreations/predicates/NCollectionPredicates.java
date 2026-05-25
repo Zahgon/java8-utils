@@ -2,14 +2,17 @@ package com.nitorcreations.predicates;
 
 import java.util.Arrays;
 import java.util.function.Predicate;
-
 import static com.nitorcreations.predicates.NPredicates.*;
 import static com.nitorcreations.streams.NStreams.asStream;
 import static java.util.Arrays.asList;
 
 public final class NCollectionPredicates {
-    private NCollectionPredicates() { /** prevent instantiation */}
 
+    private NCollectionPredicates() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Checks that the iterable is non-null and not empty
@@ -18,7 +21,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> notEmpty() {
-        return NPredicates.<S>notNull().and(s -> s.iterator().hasNext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -28,7 +31,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> empty() {
-        return NPredicates.<S>notNull().and(s -> !s.iterator().hasNext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +41,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> contains(T element) {
-        return NPredicates.<S>notNull().and(it -> asStream(it).anyMatch(equalTo(element)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +52,7 @@ public final class NCollectionPredicates {
      */
     @SafeVarargs
     public static <T, S extends Iterable<T>> Predicate<S> containsAll(T... elements) {
-        return containsAll(asList(elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,10 +63,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> containsAll(Iterable<T> elements) {
-        final Predicate<S> allmatch = asStream(elements)
-                .map(NCollectionPredicates::<T, S>contains)
-                .reduce(notEmpty(), (p1, p2) -> p1.and(p2));
-        return  NPredicates.<S>notNull().and(allmatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +74,7 @@ public final class NCollectionPredicates {
      */
     @SafeVarargs
     public static <T, S extends Iterable<T>> Predicate<S> containsAny(T... elements) {
-        return containsAny(asList(elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,10 +85,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> containsAny(Iterable<T> elements) {
-        final Predicate<S> anyMatches = asStream(elements)
-                .map(NCollectionPredicates::<T, S>contains)
-                .reduce(never(), (p1, p2) -> p1.or(p2));
-        return NPredicates.<S>notNull().and(anyMatches);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +96,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> doesNotContain(T element) {
-        return doesNotContainAnyOf(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +108,7 @@ public final class NCollectionPredicates {
      */
     @SafeVarargs
     public static <T, S extends Iterable<T>> Predicate<S> doesNotContainAnyOf(T... elements) {
-        return doesNotContainAnyOf(Arrays.asList(elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +119,7 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> doesNotContainAnyOf(Iterable<T> elements) {
-        return NPredicates.<S>notNull().and(not(containsAny(elements)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +132,7 @@ public final class NCollectionPredicates {
      */
     @SafeVarargs
     public static <T, S extends Iterable<T>> Predicate<S> doesNotContainAllOf(T... elements) {
-        return doesNotContainAllOf(asList(elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,6 +144,6 @@ public final class NCollectionPredicates {
      * @return predicate
      */
     public static <T, S extends Iterable<T>> Predicate<S> doesNotContainAllOf(Iterable<T> elements) {
-        return NPredicates.<S>notNull().and(not(containsAll(elements)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

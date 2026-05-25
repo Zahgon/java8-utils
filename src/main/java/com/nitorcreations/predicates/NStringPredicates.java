@@ -2,14 +2,18 @@ package com.nitorcreations.predicates;
 
 import java.util.Objects;
 import java.util.function.Predicate;
-
 import static com.nitorcreations.predicates.NPredicates.not;
 import static com.nitorcreations.predicates.NPredicates.notNull;
 import static com.nitorcreations.streams.NStreams.asStream;
 import static java.util.Arrays.asList;
 
 public final class NStringPredicates {
-    private NStringPredicates() { /** prevent instantiation */}
+
+    private NStringPredicates() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Null-safely check that the string starts with the prefix. The predicate returns {@code false} if
@@ -19,7 +23,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> startsWith(String prefix) {
-        return NPredicates.<String>notNull().and(s -> s.startsWith(prefix));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -30,7 +34,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> endsWith(String suffix) {
-        return NPredicates.<String>notNull().and(s -> s.endsWith(suffix));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +44,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> isBlank() {
-        return NPredicates.<String>isNull().or(s -> s.trim().isEmpty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +54,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> notBlank() {
-        return not(isBlank());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +64,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> contains(String substring) {
-        return containsAll(substring);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +74,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> containsAll(String... substring) {
-        return containsAll(asList(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,11 +84,7 @@ public final class NStringPredicates {
      * @param substrings
      */
     public static Predicate<String> containsAll(Iterable<String> substrings) {
-        return NPredicates.<String> notNull()
-                .and(s -> asStream(substrings)
-                        .filter(Objects::nonNull)
-                        .map(s::contains)
-                        .reduce(true, Boolean::logicalAnd));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +94,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> containsAny(String... substring) {
-        return containsAny(asList(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,10 +104,7 @@ public final class NStringPredicates {
      * @param substrings
      */
     public static Predicate<String> containsAny(Iterable<String> substrings) {
-        return NPredicates.<String> notNull()
-                .and(s -> asStream(substrings)
-                        .filter(Objects::nonNull)
-                        .anyMatch(s::contains));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +115,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> doesNotContain(String substring) {
-        return doesNotContainAnyOf(substring);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +126,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> doesNotContainAnyOf(String... substring) {
-        return doesNotContainAnyOf(asList(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +137,7 @@ public final class NStringPredicates {
      * @param substrings
      */
     public static Predicate<String> doesNotContainAnyOf(Iterable<String> substrings) {
-        return not(containsAny(substrings)).and(notNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +148,7 @@ public final class NStringPredicates {
      * @return predicate
      */
     public static Predicate<String> doesNotContainAllOf(String... substring) {
-        return doesNotContainAllOf(asList(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,6 +159,6 @@ public final class NStringPredicates {
      * @param substrings
      */
     public static Predicate<String> doesNotContainAllOf(Iterable<String> substrings) {
-        return not(containsAll(substrings)).and(notNull());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

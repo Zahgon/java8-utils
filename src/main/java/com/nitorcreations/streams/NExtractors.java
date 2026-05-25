@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package com.nitorcreations.streams;
 
 import java.util.List;
@@ -22,34 +21,38 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
 
 public final class NExtractors {
-    private NExtractors() { /** prevent instantiation */}
+
+    private NExtractors() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     public static <F, T> Stream<T> doWithKeys(Map<F, ?> map, Function<F, T> fn) {
-        return map.keySet().stream().map(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <F, T> Set<T> extractKeysToSet(Map<F, ?> map, Function<F, T> fn) {
-        return doWithKeys(map, fn).collect(toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <F, T> List<T> extractKeysToList(Map<F, ?> map, Function<F, T> fn) {
-        return doWithKeys(map, fn).collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <F, T> Stream<T> doWithValues(Map<?, F> map, Function<F, T> fn) {
-        return map.values().stream().map(fn);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <F, T> Set<T> extractValuesToSet(Map<?, F> map, Function<F, T> fn) {
-        return doWithValues(map, fn).collect(toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <F, T> List<T> extractValuesToList(Map<?, F> map, Function<F, T> fn) {
-        return doWithValues(map, fn).collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package com.nitorcreations.streams;
 
 import java.util.Iterator;
@@ -24,7 +23,12 @@ import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public final class NStreams {
-    private NStreams() { /** prevent instantiation */}
+
+    private NStreams() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Convert an {@link Optional} to a {@link Stream}
@@ -33,7 +37,7 @@ public final class NStreams {
      * @return a stream containing the optional's value or empty stream if not present
      */
     public static <T> Stream<T> asStream(Optional<T> optional) {
-        return optional.map(Stream::of).orElse(Stream.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +48,7 @@ public final class NStreams {
      * @return a stream containing the values of the iterator
      */
     public static <T> Stream<T> asStream(Iterator<T> iterator) {
-        return asStream(iterator, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +59,7 @@ public final class NStreams {
      * @return a stream containing the values of the iterator
      */
     public static <T> Stream<T> asStream(Iterator<T> iterator, boolean parallel) {
-        return asStream(() -> iterator, parallel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +69,7 @@ public final class NStreams {
      * @return a (non-parallel) stream containing the values of the iterable
      */
     public static <T> Stream<T> asStream(Iterable<T> iterable) {
-        return asStream(iterable, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,9 +80,7 @@ public final class NStreams {
      * @return a stream containing the values of the iterable
      */
     public static <T> Stream<T> asStream(Iterable<T> iterable, boolean parallel) {
-        return Optional.ofNullable(iterable)
-                .map(it -> StreamSupport.stream(it.spliterator(), parallel))
-                .orElse(Stream.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,9 +91,7 @@ public final class NStreams {
      * @return a stream containing all of the elements in all of the streams
      */
     @SafeVarargs
-    public static <T> Stream<T> concat(Stream<T> ...streams) {
-      return Stream.of(streams)
-              .filter(Objects::nonNull)
-              .reduce(Stream::concat).get();
+    public static <T> Stream<T> concat(Stream<T>... streams) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

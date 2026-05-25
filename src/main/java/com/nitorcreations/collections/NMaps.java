@@ -1,17 +1,20 @@
 package com.nitorcreations.collections;
 
 import com.nitorcreations.streams.NCollectors;
-
 import java.util.*;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.stream.IntStream;
-
 import static com.nitorcreations.streams.NCollectors.entriesToMap;
 import static com.nitorcreations.streams.NMappers.entryOf;
 
 public final class NMaps {
-    private NMaps() { /** prevent instantiation */}
+
+    private NMaps() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Create a map of an arbitrary amount of map entries. Will throw exception on duplicate keys.
@@ -22,8 +25,8 @@ public final class NMaps {
      * @see NCollectors#entriesToMap()
      */
     @SafeVarargs
-    public static <K,V> Map<K, V> mapOfEntries(Map.Entry<K, V>... entries) {
-        return Arrays.stream(entries).collect(entriesToMap());
+    public static <K, V> Map<K, V> mapOfEntries(Map.Entry<K, V>... entries) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,9 +40,7 @@ public final class NMaps {
      * @return the map
      */
     public static <K, V> Map<K, V> mapping(Set<K> keys, Function<K, V> valueFn) {
-        return keys.stream()
-                .map(k -> entryOf(k, valueFn.apply(k)))
-                .collect(entriesToMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,13 +55,8 @@ public final class NMaps {
      * @param <V> type of values
      * @return the map containing the entries
      */
-    public static <K,V> Map<K, V> mapOfLists(List<K> keys, List<V> values) {
-        if (keys.size() != values.size()) {
-            throw new IllegalArgumentException(String.format("Keys and values sizes differ: %d != %d", keys.size(), values.size()));
-        }
-        return IntStream.range(0, keys.size())
-                .mapToObj(i -> entryOf(keys.get(i), values.get(i)))
-                .collect(entriesToMap());
+    public static <K, V> Map<K, V> mapOfLists(List<K> keys, List<V> values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,10 +68,8 @@ public final class NMaps {
      * @param <V> the value type
      * @return the resulting combined map
      */
-    public static <K,V> Map<K, V> combine(Map<K, V>... maps) {
-        return Arrays.stream(maps)
-                .flatMap(m -> m.entrySet().stream())
-                .collect(entriesToMap());
+    public static <K, V> Map<K, V> combine(Map<K, V>... maps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,10 +81,8 @@ public final class NMaps {
      * @param <V> the value type
      * @return the resulting combined map
      */
-    public static <K,V> Map<K, V> combine(BinaryOperator<V> mergeFn, Map<K, V>... maps) {
-        return Arrays.stream(maps)
-                .flatMap(m -> m.entrySet().stream())
-                .collect(entriesToMap(mergeFn));
+    public static <K, V> Map<K, V> combine(BinaryOperator<V> mergeFn, Map<K, V>... maps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,8 +94,8 @@ public final class NMaps {
      * @param <V> the value type
      * @return the resulting combined map
      */
-    public static <K,V> Map<K, V> combineAndSkip(Map<K, V>... maps) {
-        return combine((V v1, V v2) -> v1, maps);
+    public static <K, V> Map<K, V> combineAndSkip(Map<K, V>... maps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +107,7 @@ public final class NMaps {
      * @return the map
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1) {
-        return mapOfEntries(entryOf(k1, v1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,14 +121,10 @@ public final class NMaps {
      * @return the map
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -148,15 +136,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -170,16 +153,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -195,17 +172,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4),
-                mapOf(k5, v5)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -223,18 +193,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4),
-                mapOf(k5, v5),
-                mapOf(k6, v6)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -254,19 +216,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4),
-                mapOf(k5, v5),
-                mapOf(k6, v6),
-                mapOf(k7, v7)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -288,20 +241,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4),
-                mapOf(k5, v5),
-                mapOf(k6, v6),
-                mapOf(k7, v7),
-                mapOf(k8, v8)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -325,21 +268,10 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4),
-                mapOf(k5, v5),
-                mapOf(k6, v6),
-                mapOf(k7, v7),
-                mapOf(k8, v8),
-                mapOf(k9, v9)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param k1 key
      * @param v1 value
      * @param k2 key
@@ -365,17 +297,6 @@ public final class NMaps {
      * @return a map with the values
      */
     public static <K, V> Map<K, V> mapOf(K k1, V v1, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10) {
-        return combine(
-                mapOf(k1, v1),
-                mapOf(k2, v2),
-                mapOf(k3, v3),
-                mapOf(k4, v4),
-                mapOf(k5, v5),
-                mapOf(k6, v6),
-                mapOf(k7, v7),
-                mapOf(k8, v8),
-                mapOf(k9, v9),
-                mapOf(k10, v10)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

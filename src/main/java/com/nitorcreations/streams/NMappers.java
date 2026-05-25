@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package com.nitorcreations.streams;
 
 import java.util.AbstractMap;
@@ -25,7 +24,12 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public final class NMappers {
-    private NMappers() { /** prevent instantiation */}
+
+    private NMappers() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * A function to map the values of an {@link java.util.Map.Entry} and return the modified entry. Provides the key to the mapper function as a convenience.
@@ -44,8 +48,8 @@ public final class NMappers {
      * @param <W> value target type
      * @return a mapper from entry to entry
      */
-    public static <K, V, W> Function<Map.Entry<K,V>, Map.Entry<K, W>> mappingValue(BiFunction<K, V, W> mapper) {
-        return entry -> entryOf(entry.getKey(), mapper.apply(entry.getKey(), entry.getValue()));
+    public static <K, V, W> Function<Map.Entry<K, V>, Map.Entry<K, W>> mappingValue(BiFunction<K, V, W> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,8 +69,8 @@ public final class NMappers {
      * @param <KK> key target type
      * @return a mapper from entry to entry
      */
-    public static <K, V, KK> Function<Map.Entry<K,V>, Map.Entry<KK, V>> mappingKey(BiFunction<K, V, KK> mapper) {
-        return entry -> entryOf(mapper.apply(entry.getKey(), entry.getValue()), entry.getValue());
+    public static <K, V, KK> Function<Map.Entry<K, V>, Map.Entry<KK, V>> mappingKey(BiFunction<K, V, KK> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,8 +90,8 @@ public final class NMappers {
      * @param <OUT> target type
      * @return a mapper from entry to {@code OUT}
      */
-    public static <K, V, OUT> Function<Map.Entry<K,V>, OUT> mappingEntry(BiFunction<K, V, OUT> mapper) {
-        return entry -> mapper.apply(entry.getKey(), entry.getValue());
+    public static <K, V, OUT> Function<Map.Entry<K, V>, OUT> mappingEntry(BiFunction<K, V, OUT> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,8 +110,8 @@ public final class NMappers {
      * @param <V> value type
      * @return a consumer for map entries
      */
-    public static <K, V> Consumer<Map.Entry<K,V>> consumingEntry(BiConsumer<K, V> consumer) {
-        return entry -> consumer.accept(entry.getKey(), entry.getValue());
+    public static <K, V> Consumer<Map.Entry<K, V>> consumingEntry(BiConsumer<K, V> consumer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +122,7 @@ public final class NMappers {
      * @param <V> value type
      * @return entry with {@code key} as left side and {@code value} as right side
      */
-    public static <K,V> Map.Entry<K, V> entryOf(K key, V value) {
-        return new AbstractMap.SimpleImmutableEntry<>(key, value);
+    public static <K, V> Map.Entry<K, V> entryOf(K key, V value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

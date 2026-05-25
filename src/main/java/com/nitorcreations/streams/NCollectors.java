@@ -14,20 +14,23 @@
  * limitations under the License.
  *
  */
-
 package com.nitorcreations.streams;
 
 import java.util.Map;
 import java.util.function.BinaryOperator;
 import java.util.stream.Collector;
-
 import static java.util.function.Function.identity;
 import static java.util.stream.Collectors.counting;
 import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.toMap;
 
 public final class NCollectors {
-    private NCollectors() { /** prevent instantiation */}
+
+    private NCollectors() {
+        /**
+         * prevent instantiation
+         */
+    }
 
     /**
      * Counts occurrences of different elements in the stream
@@ -35,7 +38,7 @@ public final class NCollectors {
      * @return collector
      */
     public static <T> Collector<T, ?, Map<T, Long>> countingOccurrences() {
-        return groupingBy(identity(), counting());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,11 +49,8 @@ public final class NCollectors {
      * @return collector
      * @see #entriesToMap(BinaryOperator)
      */
-    public static <K,V> Collector<Map.Entry<K,V>, ?, Map<K, V>> entriesToMap() {
-        return toMap(
-                entry -> entry.getKey(),
-                entry -> entry.getValue()
-        );
+    public static <K, V> Collector<Map.Entry<K, V>, ?, Map<K, V>> entriesToMap() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,11 +61,7 @@ public final class NCollectors {
      * @param <V> val
      * @return collector
      */
-    public static <K,V> Collector<Map.Entry<K,V>, ?, Map<K, V>> entriesToMap(BinaryOperator<V> mergeFn) {
-        return toMap(
-                entry -> entry.getKey(),
-                entry -> entry.getValue(),
-                mergeFn
-        );
+    public static <K, V> Collector<Map.Entry<K, V>, ?, Map<K, V>> entriesToMap(BinaryOperator<V> mergeFn) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
